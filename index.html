@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskify</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/responsive.css">
+    <link rel="shortcut icon" href="./assets/favicon/favicon.png" type="image/x-icon">
+</head>
+<body>
+    <!-- Header with logo -->
+    <header class="header">
+        <a class="logo" href="index.html">
+            <img src="./assets/img/taskify_logo.svg" alt="Taskify Logo">
+        </a>
+    </header>
+
+    <!-- main tasks container -->
+    <main class="tasks">
+        <p class="tasks__intro">My Tasks</p>
+
+        <!-- loading spinner -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Loading tasks...</p>
+        </div>
+
+        <!-- empty state message -->
+        <div class="empty-state hidden" id="emptyState">
+            <p>oh, you don't have any tasks yet :(</p>
+        </div>
+
+        <!-- tasks list section - populated by JavaScript -->
+        <section class="tasks__list" id="tasksList"></section>
+
+        <!-- add task dialog modal -->
+        <dialog id="taskDialog">
+            <p class="tasks__intro">Add a Task</p>
+            <form method="post" action="submit" id="taskForm">
+                <!-- task title input -->
+                <div class="task__info">
+                    <label class="task__label" for="formTaskTitle">Task Title</label>
+                    <input class="task__input" type="text" id="formTaskTitle" placeholder="Enter task title">
+                </div>
+
+                <!-- task description input -->
+                <div class="task__info">
+                    <label class="task__label" for="formTaskDescription">Description</label>
+                    <textarea class="task__input task__description__input" id="formTaskDescription" placeholder="Enter task description"></textarea>
+                </div>
+                
+                <!-- form action buttons -->
+                <div class="task__actions">
+                    <button class="add__task" id="submitBtn" type="button">Add</button>
+                    <button class="cancel__add__task__operation" id="cancelBtn" type="button">
+                        <p>Cancel</p>
+                    </button>
+                </div>
+            </form>
+        </dialog>
+
+        <!-- floating action button to add new task -->
+        <button class="add__task__button" id="addTaskBtn" title="Add a task">
+            <img src="./assets/img/add_task_button.svg" alt="Add task button">
+        </button>
+    </main>
+
+    <footer class="footer">
+        <p class="footer__copyright">© 2026 Taskify. Made by <strong> <a href="https://www.linkedin.com/in/maxineathos/">Maxine Athos</a></strong>.</p>
+    </footer>
+
+    <script src="./assets/js/main.js"></script>
+</body>
+</html>

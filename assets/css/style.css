@@ -1,0 +1,329 @@
+@import url('https://fonts.googleapis.com/css2?family=Coiny&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* full height so flexbox works properly on body */
+html, body {
+    height: 100%;
+}
+
+/* flexbox to keep footer at the bottom always */
+body {
+    background-color: #E6E6E6;
+    display: flex;
+    flex-direction: column;
+}
+
+/* header */
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+    padding: 26px;
+}
+
+/* main content grows to fill available space */
+.tasks {
+    padding: 0% 30%;
+    flex: 1;
+}
+
+.tasks__intro {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 30px;
+    color: #000;
+}
+
+/* tasks list */
+.tasks__list {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    margin-bottom: 65px;
+}
+
+/* task card */
+.task {
+    display: flex;
+    flex-direction: column;
+    border-radius: 1.25rem;
+    background: #FFF;
+    box-shadow: 0 4px 10.4px 4px rgba(0, 0, 0, 0.04);
+    padding: 32px;
+    gap: 20px;
+    overflow: hidden;
+}
+
+.task__title__status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task__title {
+    font-family: 'Lato', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.task__status {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem;
+    font-weight: bold;
+    width: 120px;
+    text-align: center;
+    color: #fff;
+    background-color: #008414;
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+.task__description {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #303030;
+    text-align: justify;
+}
+
+.task__actions {
+    display: flex;
+}
+
+.task__actions button {
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    color: #fff;
+    border: solid 1px transparent;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-right: 24px;
+}
+
+/* status change button */
+.task__status__changer, .add__task {
+    background-color: #000;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.task__status__changer:hover, .add__task:hover {
+    cursor: pointer;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* delete button */
+.task__deleter, .cancel__add__task__operation {
+    background-color: #a70000;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.task__deleter:hover, .cancel__add__task__operation:hover {
+    cursor: pointer;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* footer */
+.footer {
+    width: 100%;
+    font-family: 'Lato', sans-serif;
+    background-color: #000;
+    bottom: 0;
+}
+
+.footer__copyright {
+    padding: 45px;
+    color: #cacaca;
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+.footer__copyright strong a {
+    text-decoration: none;
+    color: #fff;
+}
+
+/* floating action button to add task */
+.add__task__button {
+    border: none;
+    background-color: transparent;
+    transition: transform 0.4s ease;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    outline: none;
+}
+
+.add__task__button:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.add__task__button img {
+    transition: transform 1s ease-in;
+    border: none;
+}
+
+.add__task__button img:hover {
+    transform: rotate(360deg);
+    cursor: pointer;
+    border-radius: 50%;
+    filter: drop-shadow(0 4px 10.4px rgba(0, 0, 0, 0.04));
+}
+
+/* modal dialog to add task */
+dialog {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 440px;
+    height: 516px;
+    margin: auto;
+    position: fixed;
+    padding-top: 2%;
+    padding-bottom: 4%;
+    border: solid 1px transparent;
+    border-radius: 20px;
+    visibility: hidden;
+    overflow-y: hidden;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.80);
+}
+
+dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+dialog form .task__actions {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+dialog form .task__actions button {
+    margin-right: 0;
+    width: 100%;
+}
+
+.task__info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task__label {
+    font-family: 'Lato';
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #000;
+}
+
+.task__input {
+    width: 300px;
+    height: 50px;
+    border-radius: 0.25rem;
+    border: 2px solid #B5B3B3;
+    background: #FBFBFB;
+    padding: 12px;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.task__input::placeholder {
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.task__description__input {
+    width: 300px;
+    height: 132px;
+    resize: none;
+}
+
+.no-scroll {
+    overflow: hidden;
+    height: 100%;
+}
+
+/* loading indicator */
+.loading {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 60px 20px;
+}
+
+.loading p {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #303030;
+}
+
+.loading.hidden {
+    display: none;
+}
+
+/* empty state message */
+.empty-state {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.empty-state p {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #303030;
+}
+
+.empty-state.hidden {
+    display: none;
+}
+
+/* animated spinner */
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #E6E6E6;
+    border-top: 4px solid #000;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
